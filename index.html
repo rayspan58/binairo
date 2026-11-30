@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  	<script type="text/javascript" src="header.js?v3"></script>
+  <title>Binairo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+      touch-action: manipulation;
+      outline: none;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #333333;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      height: 100dvh;
+      padding: 10px 16px 14px 16px;
+      overflow: hidden;
+    }
+    #grid {
+      display: grid;
+      gap: 1px;
+      background-color: #555555;
+      border: 2px solid #ffffff;
+      margin: auto 0;
+      width: min(88vw, calc(100dvh - 140px));
+      height: min(88vw, calc(100dvh - 140px));
+    }
+    .cell {
+      background-color: #3a3a3a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(16px, 4.2vmin, 32px);
+      font-weight: 400;
+      color: #ffffff;
+      cursor: pointer;
+    }
+    .cell.fixed {
+      background-color: #3a3a3a;
+      color: #ffffff;
+      font-weight: 400;
+      cursor: default;
+    }
+    .cell.error { background-color: #6e2b2b !important; color: #ffffff !important; }
+    .cell.hinted { background-color: #2b5438 !important; color: #ffffff !important; }
+    .bottom-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      align-items: center;
+    }
+	select, button {
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 17px;
+      font-family: inherit;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+    button:active { opacity: 0.6; }
+    #message {
+      font-size: 13px;
+      color: #cccccc;
+      text-align: center;
+      min-height: 18px;
+      max-width: 90vw;
+    }
+    .footer {
+      position: fixed;
+      left: 8px;
+      bottom: 10px;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 11px;
+      color: #777777;
+    }
+	time,level {    
+	  margin-top:-5px;
+	}
+	time {float:right;}
+  </style>
+</head>
+<body>
+  <div id="grid"></div>
+
+  <div class="bottom-area">
+    <div class="toolbar">
+      <button onclick="newGame()">New</button>
+      <button onclick="resetBoard()">Reset</button>
+      <button onclick="giveHint()">Hint</button>
+      <button onclick="checkWin()">Check</button>
+    </div>
+    <div id="message"></div>
+  </div>
+
+  <div class="footer">© <script>document.write(new Date().getFullYear())</script> Rays</div>
+ <script src="game.js?2"></script>
+
+</body>
+</html>
