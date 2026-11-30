@@ -117,7 +117,13 @@
     <div id="message"></div>
   </div>
 
-  <div class="footer">© <script>document.write(new Date().getFullYear())</script> Rays</div>
+  <div class="footer">© <script>document.write(new Date().getFullYear())</script> Rays</div>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js');
+  }
+</script>
+
  <script src="game.js?2"></script>
 
 </body>
