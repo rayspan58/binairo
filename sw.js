@@ -1,6 +1,8 @@
 const CACHE_NAME = 'binairo-v1';
 const FILES_TO_CACHE = [
   './',
+  './game.js',
+  './header.js',
   './index.html',
   './favicon.png',
   './manifest.json'
